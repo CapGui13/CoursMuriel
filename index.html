@@ -2,14 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CoursMuriel">
 <meta name="theme-color" content="#1a1a1a">
-<link rel="manifest" href="/CoursMuriel/manifest.json">
-<link rel="icon" type="image/svg+xml" href="/CoursMuriel/favicon.svg?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="/CoursMuriel/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <title>CoursMuriel - Cours Muriel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
@@ -642,12 +641,6 @@ function setHint(msg, err) {
 }
 
 // ── config ─────────────────────────────────────────────────────────────
-const GH_REPO   = 'capgui13/CoursMuriel';
-const CACHE_KEY = 'coursmuriel-seances-v1';
-
-function ghHeaders() {
-  return {Accept:'application/vnd.github.v3+json'};
-}
 let seancesData = null;
 
 // ── helpers UI ─────────────────────────────────────────────────────────
@@ -691,31 +684,21 @@ function renderSeanceGrid(seances) {
     document.getElementById('seance-grid').innerHTML = sorted.map(s => {
       const desc = descMap[s.folder] ? `<span class="seance-desc">— ${esc(descMap[s.folder])}</span>` : '';
       return `
-      <div class="seance-card" data-folder="${esc(s.folder)}" onclick="loadSeance('${esc(s.folder)}')">
+      <div class="seance-card" data-folder="${encodeURIComponent(s.folder)}" role="button" tabindex="0">
         <div class="seance-num" style="display:flex;align-items:baseline;min-width:0;overflow:hidden;flex:1">${esc(seanceDisplayName(s.folder))}${desc}</div>
         <div class="seance-count" style="flex-shrink:0">${s.fichiers.length} donne${s.fichiers.length!==1?'s':''}</div>
       </div>`;
     }).join('');
+    for (const card of document.querySelectorAll('#seance-grid .seance-card')) {
+      const open = () => loadSeance(decodeURIComponent(card.dataset.folder));
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
+      });
+    }
   };
 
-  if (Object.keys(descMap).length === 0) {
-    // descMap vide : tenter de charger config.json (local ou GitHub raw)
-    const urls = [
-      './config.json',
-      `https://raw.githubusercontent.com/${GH_REPO}/main/config.json`
-    ];
-    (async () => {
-      for (const url of urls) {
-        try {
-          const r = await fetch(url);
-          if (r.ok) { const cfg = await r.json(); descMap = cfg.descriptions || {}; playLinks = cfg.links || playLinks; break; }
-        } catch {}
-      }
-      doRender();
-    })();
-  } else {
-    doRender();
-  }
+  doRender();
 }
 
 // ── lien direct vers un cours ─────────────────────────────────────────
@@ -729,7 +712,7 @@ function openDirectCourseIfRequested() {
   if (/^\d+$/.test(param)) {
     target = sorted[Number(param) - 1] || null;
   } else {
-    const decoded = decodeURIComponent(param);
+    const decoded = param;
     target = sorted.find(s => s.folder === decoded || seanceDisplayName(s.folder) === decoded) || null;
   }
 
@@ -738,149 +721,39 @@ function openDirectCourseIfRequested() {
   return true;
 }
 
-// ── découverte auto — cache invalidé par SHA de commit ─────────────────
-async function discoverSeances(forceRefresh = false) {
+// ── catalogue local, publié avec les PBN ────────────────────────────
+async function discoverSeances() {
   const grid = document.getElementById('seance-grid');
   grid.innerHTML = '<div class="loading" style="color:rgba(255,255,255,.4);padding:8px 0">Recherche…</div>';
   try {
-    const commitRes = await fetch(
-      `https://api.github.com/repos/${GH_REPO}/commits?per_page=1`,
-      {headers:ghHeaders()});
-    if (!commitRes.ok) {
-      if (commitRes.status === 403) throw new Error('Limite API GitHub atteinte — réessaie dans une heure');
-      throw new Error(`Repo introuvable (${commitRes.status})`);
+    const [catalogueResponse, configResponse] = await Promise.all([
+      fetch('./catalogue.json'), fetch('./config.json')
+    ]);
+    if (!catalogueResponse.ok) throw new Error('Catalogue des cours indisponible.');
+    if (!configResponse.ok) throw new Error('Configuration des cours indisponible.');
+    const [catalogue, config] = await Promise.all([catalogueResponse.json(), configResponse.json()]);
+    if (catalogue.schema !== 2 || !Array.isArray(catalogue.files)) throw new Error('Catalogue des cours invalide.');
+    playLinks = config.links || {};
+    descMap = config.descriptions || {};
+    const grouped = new Map();
+    for (const {folder, name, download_url} of catalogue.files) {
+      if (!grouped.has(folder)) grouped.set(folder, { folder, fichiers: [] });
+      grouped.get(folder).fichiers.push({ name, download_url });
     }
-    const commitData = await commitRes.json();
-    const currentSha = commitData[0]?.sha || null;
-
-    if (!forceRefresh) {
-      try {
-        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-        if (cached && cached.sha === currentSha && cached.seances?.length) {
-          seancesData = { seances: cached.seances };
-          renderSeanceGrid(cached.seances);
-          if (cached.images?.length) renderImages(cached.images);
-          if (cached.playLinks) playLinks = cached.playLinks;
-          if (cached.descMap)   descMap   = cached.descMap;
-          setHint('');
-          hideSplash();
-          openDirectCourseIfRequested();
-          return;
-        }
-      } catch {}
-    }
-
-    const contentsRes = await fetch(
-      `https://api.github.com/repos/${GH_REPO}/contents/`,
-      {headers:ghHeaders()});
-    if (!contentsRes.ok) throw new Error(`Erreur chargement (${contentsRes.status})`);
-    const items = await contentsRes.json();
-
-    // ── images dans le dossier Docs ────────────────────────────────────
-    const IMAGE_EXT = /\.(jpe?g|png|gif|webp|svg)$/i;
-    const docsFolder = items.find(f => f.type === 'dir' && f.name === 'Docs');
-    let rootImages = [];
-    if (docsFolder) {
-      try {
-        const docsRes = await fetch(
-          `https://api.github.com/repos/${GH_REPO}/contents/Docs`,
-          { headers: ghHeaders() }
-        );
-        if (docsRes.ok) {
-          const docsItems = await docsRes.json();
-          rootImages = docsItems
-            .filter(f => f.type === 'file' && IMAGE_EXT.test(f.name))
-            .map(f => ({ name: f.name, url: f.download_url }));
-          if (rootImages.length) renderImages(rootImages);
-        }
-      } catch {}
-    }
-
-    // ── config.json : liens "jouer" ─────────────────────────────────────
-    // Fallback local (pour tests en file://)
-    try {
-      const localCfg = await fetch('./config.json');
-      if (localCfg.ok) {
-        const cfg = await localCfg.json();
-        playLinks = cfg.links || {};
-        descMap   = cfg.descriptions || {};
-      }
-    } catch {}
-
-    const configItem = items.find(f => f.type === 'file' && f.name === 'config.json');
-    if (configItem) {
-      try {
-        const cfgRes = await fetch(configItem.download_url);
-        if (cfgRes.ok) {
-          const cfg = await cfgRes.json();
-          playLinks = cfg.links || {};
-          descMap   = cfg.descriptions || {};
-        }
-      } catch {}
-    }
-
-    const folders = items.filter(f => f.type === 'dir');
-    if (!folders.length) {
-      grid.innerHTML = '<div style="color:rgba(255,255,255,.35);font-size:13px;padding:8px 0">Aucune séance disponible pour le moment.</div>';
-      setHint('');
-      hideSplash();
-      return;
-    }
-
-    const results = await Promise.all(folders.map(async folder => {
-      try {
-        const res = await fetch(
-          `https://api.github.com/repos/${GH_REPO}/contents/${encodeURIComponent(folder.name)}`,
-          {headers:ghHeaders()});
-        if (!res.ok) return null;
-        const files = await res.json();
-        const fichiers = files
-          .filter(f => f.type === 'file' && /\.pbn$/i.test(f.name))
-          .map(f => ({name: f.name, download_url: f.download_url}));
-        return fichiers.length ? { folder: folder.name, fichiers } : null;
-      } catch { return null; }
-    }));
-
-    const found = results.filter(Boolean);
-    if (!found.length) {
-      grid.innerHTML = '<div style="color:rgba(255,255,255,.35);font-size:13px;padding:8px 0">Aucune séance disponible pour le moment.</div>';
-      setHint('');
-      hideSplash();
-      return;
-    }
-
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ sha: currentSha, ts: Date.now(), seances: found, images: rootImages, playLinks, descMap })); } catch {}
-    seancesData = { seances: found };
-    renderSeanceGrid(found);
+    const seances = [...grouped.values()];
+    seancesData = { seances };
+    if (catalogue.images?.length) renderImages(catalogue.images);
+    if (seances.length) renderSeanceGrid(seances);
+    else grid.innerHTML = '<div style="color:rgba(255,255,255,.35);font-size:13px;padding:8px 0">Aucune séance disponible pour le moment.</div>';
     setHint('');
     hideSplash();
     openDirectCourseIfRequested();
-
-  } catch(e) {
+  } catch (error) {
     hideSplash();
-    // Essayer le cache périmé en fallback
-    try {
-      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-      if (cached?.seances?.length) {
-        seancesData = { seances: cached.seances };
-        renderSeanceGrid(cached.seances);
-        if (cached.images?.length) renderImages(cached.images);
-        if (cached.playLinks) playLinks = cached.playLinks;
-        if (cached.descMap)   descMap   = cached.descMap;
-        // Tenter de rafraîchir le config local (descriptions, liens)
-        try {
-          const localCfg = await fetch('./config.json');
-          if (localCfg.ok) { const cfg = await localCfg.json(); playLinks = cfg.links || playLinks; descMap = cfg.descriptions || descMap; }
-        } catch {}
-        renderSeanceGrid(cached.seances); // re-render avec descMap à jour
-        hideSplash();
-        return;
-      }
-    } catch {}
-    // Aucun cache — afficher l'erreur
-    const msg = e?.message || String(e) || 'Erreur inconnue';
+    const msg = navigator.onLine === false
+      ? 'Les cours ne sont pas encore disponibles hors connexion. Ouvrez le site avec une connexion pour les charger.'
+      : (error?.message || 'Catalogue indisponible.');
     grid.innerHTML = `<div style="color:#f87171;font-size:13px;padding:8px 0">⚠️ ${esc(msg)}</div>`;
-    hideSplash();
   }
 }
 // ── affichage des images de la racine ──────────────────────────────────
@@ -1737,7 +1610,7 @@ document.addEventListener('keydown', e => {
 </script>
 <script>
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('/CoursMuriel/service-worker.js', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' })
       .then(registration => registration.update())
       .catch(() => {});
   }

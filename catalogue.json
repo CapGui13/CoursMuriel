@@ -1,0 +1,39 @@
+---
+layout: null
+permalink: /catalogue.json
+---
+{
+  "schema": 2,
+  "files": [
+{%- assign first = true -%}
+{%- assign static_files = site.static_files | sort: 'path' -%}
+{%- for file in static_files -%}
+  {%- assign parts = file.path | remove_first: '/' | split: '/' -%}
+  {%- assign folder = parts[0] -%}
+  {%- assign extension = file.extname | downcase -%}
+  {%- if parts.size == 2 and extension == '.pbn' and folder != 'Docs' -%}
+    {%- assign folder_url = folder | url_encode | replace: '+', '%20' -%}
+    {%- assign name_url = file.name | url_encode | replace: '+', '%20' -%}
+    {%- assign download_url = './' | append: folder_url | append: '/' | append: name_url -%}
+    {%- unless first -%},{%- endunless -%}
+    {"folder":{{ folder | jsonify }},"name":{{ file.name | jsonify }},"download_url":{{ download_url | jsonify }}}
+    {%- assign first = false -%}
+  {%- endif -%}
+{%- endfor -%}
+  ],
+  "images": [
+{%- assign first = true -%}
+{%- assign image_extensions = '.jpg,.jpeg,.png,.gif,.webp,.svg' | split: ',' -%}
+{%- for file in static_files -%}
+  {%- assign parts = file.path | remove_first: '/' | split: '/' -%}
+  {%- assign extension = file.extname | downcase -%}
+  {%- if parts.size == 2 and parts[0] == 'Docs' and image_extensions contains extension -%}
+    {%- assign name_url = file.name | url_encode | replace: '+', '%20' -%}
+    {%- assign image_url = './Docs/' | append: name_url -%}
+    {%- unless first -%},{%- endunless -%}
+    {"name":{{ file.name | jsonify }},"url":{{ image_url | jsonify }}}
+    {%- assign first = false -%}
+  {%- endif -%}
+{%- endfor -%}
+  ]
+}
