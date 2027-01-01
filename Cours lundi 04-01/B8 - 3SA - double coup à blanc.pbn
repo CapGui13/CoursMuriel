@@ -47,7 +47,7 @@
 %Translate "East-West" "Est-Ouest"
 %Translate "Lead" "Entame"
 %Translate "% Deals" "% Donneur"
-%Translate "% Vul" "% Vulnérable"
+%Translate "% Vul" "% VulnÃ©rable"
 %Translate "North" "Nord"
 %Translate "East" "Est"
 %Translate "South" "Sud"
@@ -65,7 +65,7 @@
 %Translate "Dbl" "X"
 %Translate "Rdbl" "XX"
 %Translate "by" "par"
-%Translate "Trick" "Levée"
+%Translate "Trick" "LevÃ©e"
 %Translate "2nd" "2e"
 %Translate "3rd" "3e"
 %Translate "4th" "4e"
@@ -85,20 +85,20 @@
 [Contract "3NT"]
 [Result ""]
 {2P+2C+1K+2T = 7 plis\n
-La seule couleur susceptible d'en procurer deux de plus est K, à condition d'un
-partage 3/2, qui permettrait d'affranchir deux levées de longueur, à condition
-d'en donner deux au préalable au camp en défense
+La seule couleur susceptible d'en procurer deux de plus est K, Ã  condition d'un
+partage 3/2, qui permettrait d'affranchir deux levÃ©es de longueur, Ã  condition
+d'en donner deux au prÃ©alable au camp en dÃ©fense
 
-Mais il faut à nouveau se méfier : le mort ne dispose d'aucune rentrée\n
-Il est donc nécessaire de procéder à un double coup à blanc
+Mais il faut Ã  nouveau se mÃ©fier : le mort ne dispose d'aucune rentrÃ©e\n
+Il est donc nÃ©cessaire de procÃ©der Ã  un double coup Ã  blanc
 
-Déroulé du coup : Entame C prise en Sud, qui joue petit K des deux mains\n
-La défense prend et insiste à C. Le déclarant utilise son 2e arrêt rejoue petit
+DÃ©roulÃ© du coup : Entame C prise en Sud, qui joue petit K des deux mains\n
+La dÃ©fense prend et insiste Ã  C. Le dÃ©clarant utilise son 2e arrÃªt rejoue petit
 K des deux mains\n
-La défense prend, encaise ses 2 levées affranchies à C puis doit rendre la
+La dÃ©fense prend, encaise ses 2 levÃ©es affranchies Ã  C puis doit rendre la
 main\n
-Comme Sud possède toujours une carte à C, il peut jouer vers son As et tirer
-profit des levées affranchies}
+Comme Sud possÃ¨de toujours une carte Ã  K, il peut jouer vers son As et tirer
+profit des levÃ©es affranchies}
 [BCFlags "20000ff"]
 [Auction "S"]
 2NT Pass 3NT Pass
