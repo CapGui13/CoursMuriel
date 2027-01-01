@@ -669,7 +669,12 @@ function seanceDisplayName(folder) {
 function compareSeances(a, b) {
   const dateA = a.folder.match(/^Cours lundi (\d{2})-(\d{2})$/i);
   const dateB = b.folder.match(/^Cours lundi (\d{2})-(\d{2})$/i);
-  if (dateA && dateB) return Number(dateA[2]) - Number(dateB[2]) || Number(dateA[1]) - Number(dateB[1]);
+  if (dateA && dateB) {
+    // Saison de cours : septembre → août. En janvier, conserver les liens
+    // numériques des cours précédents et ajouter les nouvelles séances à la suite.
+    const monthInSeason = month => (Number(month) + 3) % 12;
+    return monthInSeason(dateA[2]) - monthInSeason(dateB[2]) || Number(dateA[1]) - Number(dateB[1]);
+  }
   const special = 'Séance 2-01 Aix';
   if (a.folder === special && b.folder !== special) return 1;
   if (b.folder === special && a.folder !== special) return -1;
