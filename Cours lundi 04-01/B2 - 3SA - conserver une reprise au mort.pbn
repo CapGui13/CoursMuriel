@@ -79,32 +79,30 @@
 [South ""]
 [Dealer "S"]
 [Vulnerable "None"]
-[Deal "N:862.Q95.83.QJT83 Q73.JT74.QT6.K52 AK4.AK63.AK52.94 JT95.82.J974.A76"]
+[Deal "N:862.Q95.83.QJT83 973.JT74.JT64.AK AK4.AK63.AK52.94 QJT5.82.Q97.7652"]
 [Scoring ""]
 [Declarer "S"]
 [Contract "3NT"]
 [Result ""]
 {2P+3C+2K = 7 plis
 
-Ceux qui manquent ne pourront se trouver qu'à T, en affranchissant la couleur
-(on peut espérer faire un plis de plus en cas de partage 3/3 des C, mais cela
-ne suffit pas à gagner le contrat)
+Il faut affranchir les T en conservant la seule reprise au mort, la DC.
+Il ne faut donc pas commencer par tirer les cartes maîtresses à C.
 
-Mais pour pouvoir bénéficier des T, il faut impérativement conserver une
-reprise au mort\n
-Cela implique de ne surtout pas commencer par tirer les cartes maîtresses à C,
-la Dame allant servir de remontée ensuite
+Déroulé du coup : le déclarant prend l'entame P en main et joue 9T.
+Est, qui possède AR secs à T, est obligé de prendre. S'il renvoie P,
+le déclarant prend et rejoue T. Est prend de son dernier honneur.
+S'il insiste à P, Ouest encaisse ses deux P affranchis. Sud arrête
+encore les autres couleurs et conserve la DC pour rejoindre les T maîtres.
+Cette ligne permet de réaliser 9 levées. Une variante plus fine en
+laissant passer le deuxième tour de P permet d'en réaliser 10.
 
-Déroulé du coup : le déclarant prend l'entame P, joue 9T. Est prend et renvoie
-P\n
-Le déclarant prend à nouveau et rejoue T. Ouest prend de l'As et tire ses 2
-cartes maintenant affranchies dans sa couleur d'entame, puis il ressort de la
-couleur qu'il veut. Sud arrête encore tout et peut maintenant profiter de ses 2
-levées affranchies à T}
+Note : Est ayant les deux reprises de main de la défense à T, laisser passer le 2e tour de P permet au déclarant de faire 10 levées en coupant la communication (la défense fait 1P+2T).
+Si le déclarant prend au 2e tour de P, Est aura encore un P en main quand il prendra la main la 2e fois à T, ce qui permettra à la défense de réaliser 2P+2T.}
 [BCFlags "20000ff"]
 [Auction "S"]
 2NT Pass 3NT Pass
 Pass Pass
 [Play "W"]
-SJ
+SQ
 
