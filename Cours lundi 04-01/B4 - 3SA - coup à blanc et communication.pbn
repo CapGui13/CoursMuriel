@@ -1,0 +1,117 @@
+% PBN 2.1
+% EXPORT
+%Content-type: text/x-pbn; charset=ISO-8859-1
+%Creator: BridgeComposer Version 5.105
+%Created: Sat Dec 26 11:48:49 2026 +0100
+%BCOptions Center STBorder STShade ShowHCP
+%BCOptions2 KREval
+%BidAndCardSpacing Asis
+%BoardsPerPage 1
+%CardTableColors #008000,#ffffff,#aaaaaa
+%DDAFormat 0
+%DefaultPagination 1
+%Font:CardTable "Consolas",11,400,0
+%Font:Commentary "Times New Roman",10,400,0
+%Font:Diagram "Times New Roman",12,400,0
+%Font:Event "Consolas",12,400,0
+%Font:FixedPitch "Courier New",10,400,0
+%Font:HandRecord "Arial",11,400,0
+%GutterSize 500,500
+%HRTitleDate 0
+%HRTitleEvent ""
+%HRTitleSetID ""
+%HRTitleSetIDPrefix ""
+%HRTitleSite ""
+%HtmlClubs entity,"https://bridgecomposer.com/suitimg/c.gif"
+%HtmlDiamonds entity,"https://bridgecomposer.com/suitimg/d.gif"
+%HtmlHearts entity,"https://bridgecomposer.com/suitimg/h.gif"
+%HtmlNavBar 0.75,#cfe2f3
+%HtmlSpades entity,"https://bridgecomposer.com/suitimg/s.gif"
+%Margins 1000,1000,1000,1000
+%PaperSize 1,2159,2794,2
+%ParaIndent 0
+%PipColors #0000c0,#ff0000,#ff8000,#008012
+%PipFont "Symbol","Symbol",2,0xAA,0xA9,0xA8,0xA7
+%ScoreTableColors #e6e6e6,#000000
+%SectionSpacing 0,0,0
+%SelectedBoard 0
+%ShowBoardLabels 2
+%ShowCardTable 2
+%TSTCustomSortOrder Default
+%TSTReport List
+%TSTReportOrder ByNumber
+%TSTReportShade Yes
+%Translate "N-S" "N-S"
+%Translate "E-W" "E-O"
+%Translate "North-South" "Nord-Sud"
+%Translate "East-West" "Est-Ouest"
+%Translate "Lead" "Entame"
+%Translate "% Deals" "% Donneur"
+%Translate "% Vul" "% Vulnérable"
+%Translate "North" "Nord"
+%Translate "East" "Est"
+%Translate "South" "Sud"
+%Translate "West" "Ouest"
+%Translate "None" "Personne"
+%Translate "Both" "Tous"
+%Translate "10" "X"
+%Translate "J" "V"
+%Translate "Q" "D"
+%Translate "K" "R"
+%Translate "A" "A"
+%Translate "N" "SA"
+%Translate "NT" "SA"
+%Translate "Pass" "Passe"
+%Translate "Dbl" "X"
+%Translate "Rdbl" "XX"
+%Translate "by" "par"
+%Translate "Trick" "Levée"
+%Translate "2nd" "2e"
+%Translate "3rd" "3e"
+%Translate "4th" "4e"
+[Event ""]
+[Site ""]
+[Date ""]
+[Board ""]
+[West ""]
+[North ""]
+[East ""]
+[South ""]
+[Dealer "S"]
+[Vulnerable "None"]
+[Deal "S:AKQ7.AK9.84.J984 J985.8762.QT5.AQ 642.J5.AK763.T62 T3.QT43.J92.K753"]
+[Scoring ""]
+[Declarer "S"]
+[Contract "3NT"]
+[Result ""]
+{Nord propose la manche via l'enchère de 2SA (palier inutile) au nom de ses
+9HL\n
+Sud accepte, étant maximum
+
+3P+2C+2K = 7 plis\n
+Où peut-on en trouver d'autres ?\n
+- à P, en cas de partage 3/3 (improbable après l'entame dans la couleur, le
+défenseur ayant opté pour P possédant vraisemblablement une couleur au moins
+4e)\n
+- à T, en donnant As-Roi-Dame ; mais cela va être long et ne générera qu'un
+seul pli, or il en manque 2\n
+- à K, si la couleur est répartie 3/2, on peut espérer faire 2 levées de
+longueur
+
+C'est vers cette dernière couleur qu'on va donc s'orienter\n
+Il faut juste prendre une précaution pour pouvoir affranchir la couleur et
+encaisser les levées libérées ensuite : commencer par un coup à blanc, afin de
+maintenir la communication avec le mort, qui ne dispose d'aucune reprise dans
+les autres couleurs
+
+De manière générale, il est toujours préférable de donner au plus tôt ce qui
+doit l'être\n
+Comme on devra toujours concéder un K pour affranchir la couleur, autant le
+faire au premier tour}
+[BCFlags "20000ff"]
+[Auction "S"]
+1NT Pass 2NT Pass
+3NT Pass Pass Pass
+[Play "W"]
+S5
+
