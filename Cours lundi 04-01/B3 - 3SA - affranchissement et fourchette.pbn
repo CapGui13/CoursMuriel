@@ -47,7 +47,7 @@
 %Translate "East-West" "Est-Ouest"
 %Translate "Lead" "Entame"
 %Translate "% Deals" "% Donneur"
-%Translate "% Vul" "% VulnÃ©rable"
+%Translate "% Vul" "% Vulnérable"
 %Translate "North" "Nord"
 %Translate "East" "Est"
 %Translate "South" "Sud"
@@ -65,7 +65,7 @@
 %Translate "Dbl" "X"
 %Translate "Rdbl" "XX"
 %Translate "by" "par"
-%Translate "Trick" "LevÃ©e"
+%Translate "Trick" "Levée"
 %Translate "2nd" "2e"
 %Translate "3rd" "3e"
 %Translate "4th" "4e"
@@ -84,22 +84,22 @@
 [Declarer "S"]
 [Contract "3NT"]
 [Result ""]
-{5 levÃ©es certaines, avec 3P+2K
+{5 levées certaines, avec 3P+2K
 
-On peut espÃ©rer trouver 3 levÃ©es Ã  T en cas de partage favorable (s'ils sont
-4/1, ce sera plus compliquÃ© car on va donner l'As en sacrifiant par exemple le
+On peut espérer trouver 3 levées à T en cas de partage favorable (s'ils sont
+4/1, ce sera plus compliqué car on va donner l'As en sacrifiant par exemple le
 Roi, il restera ensuite la Dame et le Valet mais il manquera le 10) mais il en
 manquera toujours une
 
-Il faudra donc Ã©galement jouer sur les C
+Il faudra donc également jouer sur les C
 
-La manoeuvre optimale consiste Ã  prendre l'entame K, Ã  jouer DT puis RT. Ainsi,
-dans le cas oÃ¹ Ouest dÃ©fausserait au 2e tour, on pourrait jouer vers la
-fourchette Valet-9 placÃ© derriÃ¨re le 10 long en Est\n
-De fait, les T Ã©tant rÃ©partis 3/2 dans cette donne, il suffira ensuite de jouer
-un des gros honneurs Ã  C pour faire tomber l'As et se libÃ©rer le 9e pli (dans
-l'idÃ©al, on jouera petit C du mort vers la grosse carte, permettant
-potentiellement de faire une levÃ©e de plus si l'As est placÃ© devant le Roi et
+La manoeuvre optimale consiste à prendre l'entame K, à jouer DT puis RT. Ainsi,
+dans le cas où Ouest défausserait au 2e tour, on pourrait jouer vers la
+fourchette Valet-9 placé derrière le 10 long en Est\n
+De fait, les T étant répartis 3/2 dans cette donne, il suffira ensuite de jouer
+un des gros honneurs à C pour faire tomber l'As et se libérer le 9e pli (dans
+l'idéal, on jouera petit C du mort vers la grosse carte, permettant
+potentiellement de faire une levée de plus si l'As est placé devant le Roi et
 la Dame)}
 [BCFlags "20000ff"]
 [Auction "S"]
